@@ -51,6 +51,6 @@
 # Instalar debian-scripts
   apt-get -y update
   apt-get -y install curl
-  curl -s https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/DScripts-Sincronizar.sh | bash
+  curl -s https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/DebianScripts-Sincronizar.sh | bash
   sh -c "echo 'export PATH=$PATH:~/scripts/debian-scripts/Alias/' >> ~/.bashrc"
 
