@@ -90,11 +90,11 @@
   echo '}'                                   | tee -a "$cBaseDir"/antigravity-cli/settings.json
 # Volver a crear el archivo onboarding.json
   mkdir "$cBaseDir"/antigravity-cli/cache/
-  echo '{'                                       | tee    "$cBaseDir"/antigravity-cli/cache/settings.json
-  echo '  "consumerOnboardingComplete": true,'   | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
-  echo '  "enterpriseOnboardingComplete": true,' | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
-  echo '  "onboardingComplete": true'            | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
-  echo '}'                                       | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
+  echo '{'                                       | tee    "$cBaseDir"/antigravity-cli/cache/onboarding.json
+  echo '  "consumerOnboardingComplete": true,'   | tee -a "$cBaseDir"/antigravity-cli/cache/onboarding.json
+  echo '  "enterpriseOnboardingComplete": true,' | tee -a "$cBaseDir"/antigravity-cli/cache/onboarding.json
+  echo '  "onboardingComplete": true'            | tee -a "$cBaseDir"/antigravity-cli/cache/onboarding.json
+  echo '}'                                       | tee -a "$cBaseDir"/antigravity-cli/cache/onboarding.json
 
 # Volver a crear el archivo config.json
   mkdir "$cBaseDir"/config/
@@ -106,10 +106,10 @@
   echo '  }'                   | tee -a "$cBaseDir"/config/config.json
   echo '}'                     | tee -a "$cBaseDir"/config/config.json
 # Volver a crear el archivo default-cli-project.json
-  mkdir "$cBaseDir"/config/projects/
-  echo '{'                             | tee    "$cBaseDir"/config/projects/default-cli-project.json
-  echo '"id":  "default-cli-project",' | tee -a "$cBaseDir"/config/projects/default-cli-project.json
-  echo '"name":  "CLI Project",'       | tee -a "$cBaseDir"/config/projects/default-cli-project.json
-  echo '"projectResources":  {}'       | tee -a "$cBaseDir"/config/projects/default-cli-project.json
-  echo '}'                             | tee -a "$cBaseDir"/config/projects/default-cli-project.json
+#  mkdir "$cBaseDir"/config/projects/
+#  echo '{'                             | tee    "$cBaseDir"/config/projects/default-cli-project.json
+#  echo '"id":  "default-cli-project",' | tee -a "$cBaseDir"/config/projects/default-cli-project.json
+#  echo '"name":  "CLI Project",'       | tee -a "$cBaseDir"/config/projects/default-cli-project.json
+#  echo '"projectResources":  {}'       | tee -a "$cBaseDir"/config/projects/default-cli-project.json
+#  echo '}'                             | tee -a "$cBaseDir"/config/projects/default-cli-project.json
 
