@@ -81,3 +81,26 @@
   echo ""
   ls -lha "$cBaseDir"/
   echo ""
+
+# Volver a crear el archivo settings.json
+  mkdir "$cBaseDir"/antigravity-cli/
+  echo '{'                                    | tee    "$cBaseDir"/antigravity-cli/settings.json
+  echo '"colorScheme": "dark",'               | tee -a "$cBaseDir"/antigravity-cli/settings.json
+  echo '"model": "Gemini 4 Carbon (High)",'   | tee -a "$cBaseDir"/antigravity-cli/settings.json
+  echo '}'                                    | tee -a "$cBaseDir"/antigravity-cli/settings.json
+# Volver a crear el archivo config.json
+  mkdir "$cBaseDir"/config/
+  echo '{'                     | tee    "$cBaseDir"/config/config.json
+  echo '  "plugins": {'        | tee -a "$cBaseDir"/config/config.json
+  echo '    "swarm": {'        | tee -a "$cBaseDir"/config/config.json
+  echo '      "enabled": true' | tee -a "$cBaseDir"/config/config.json
+  echo '    }'                 | tee -a "$cBaseDir"/config/config.json
+  echo '  }'                   | tee -a "$cBaseDir"/config/config.json
+  echo '}'                     | tee -a "$cBaseDir"/config/config.json
+
+
+
+  
+   
+    
+  
