@@ -18,6 +18,24 @@
 # ----------
 
 # Definir la constante con la carpeta base
+  cBaseDir="$HOME/.config"
+
+# Borrado de carpetas
+  # Definir el array con el nombre de las carpetas a borrar
+    aCarpetasABorrar=(
+      "antigravity"
+      "Antigravity"
+    )
+  # Ejecutar el bucle de borrado
+    for vCarpeta in "${aCarpetasABorrar[@]}"; do
+      vRutaALaCarpeta="$cBaseDir/$vCarpeta"
+      if [ -d "$vRutaALaCarpeta" ]; then
+        rm -rfv "$vRutaALaCarpeta"
+      fi
+    done
+
+
+# Definir la constante con la carpeta base
   cBaseDir="$HOME/.gemini"
 
 # Borrado de carpetas
@@ -54,30 +72,6 @@
       vRutaAlArchivo="$cBaseDir/$vArchivo"
       if [ -f "$vRutaAlArchivo" ]; then
         rm -fv "$vRutaAlArchivo"
-      fi
-    done
-
-# Listar los archivos remanentes de la carpeta
-  echo ""
-  echo "  Archivos remanentes en la carpeta $cBaseDir/ :"
-  echo ""
-  ls -lha "$cBaseDir"/
-  echo ""
-
-# Definir la constante con la carpeta base
-  cBaseDir="$HOME/.config"
-
-# Borrado de carpetas
-  # Definir el array con el nombre de las carpetas a borrar
-    aCarpetasABorrar=(
-      "antigravity"
-      "Antigravity"
-    )
-  # Ejecutar el bucle de borrado
-    for vCarpeta in "${aCarpetasABorrar[@]}"; do
-      vRutaALaCarpeta="$cBaseDir/$vCarpeta"
-      if [ -d "$vRutaALaCarpeta" ]; then
-        rm -rfv "$vRutaALaCarpeta"
       fi
     done
 
