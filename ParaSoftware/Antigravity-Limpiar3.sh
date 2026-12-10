@@ -86,7 +86,7 @@
   mkdir "$cBaseDir"/antigravity-cli/
   echo '{'                                    | tee    "$cBaseDir"/antigravity-cli/settings.json
   echo '"colorScheme": "dark",'               | tee -a "$cBaseDir"/antigravity-cli/settings.json
-  echo '"model": "Gemini 4 Carbon (High)",'   | tee -a "$cBaseDir"/antigravity-cli/settings.json
+  echo '"model": "Gemini 4 Carbon (High)"'   | tee -a "$cBaseDir"/antigravity-cli/settings.json
   echo '}'                                    | tee -a "$cBaseDir"/antigravity-cli/settings.json
 # Volver a crear el archivo config.json
   mkdir "$cBaseDir"/config/
