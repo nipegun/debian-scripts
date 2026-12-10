@@ -97,10 +97,11 @@
   echo '    }'                 | tee -a "$cBaseDir"/config/config.json
   echo '  }'                   | tee -a "$cBaseDir"/config/config.json
   echo '}'                     | tee -a "$cBaseDir"/config/config.json
+# Volver a crear el archivo default-cli-project.json
+  mkdir "$cBaseDir"/config/projects/
+  echo '{'                             | tee    "$cBaseDir"/config/projects/default-cli-project.json
+  echo '"id":  "default-cli-project",' | tee -a "$cBaseDir"/config/projects/default-cli-project.json
+  echo '"name":  "CLI Project",'       | tee -a "$cBaseDir"/config/projects/default-cli-project.json
+  echo '"projectResources":  {}'       | tee -a "$cBaseDir"/config/projects/default-cli-project.json
+  echo '}'                             | tee -a "$cBaseDir"/config/projects/default-cli-project.json
 
-
-
-  
-   
-    
-  
