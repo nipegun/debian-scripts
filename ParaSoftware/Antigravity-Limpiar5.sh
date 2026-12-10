@@ -84,10 +84,18 @@
 
 # Volver a crear el archivo settings.json
   mkdir "$cBaseDir"/antigravity-cli/
-  echo '{'                                    | tee    "$cBaseDir"/antigravity-cli/settings.json
-  echo '"colorScheme": "dark",'               | tee -a "$cBaseDir"/antigravity-cli/settings.json
-  echo '"model": "Gemini 4 Carbon (High)"'   | tee -a "$cBaseDir"/antigravity-cli/settings.json
-  echo '}'                                    | tee -a "$cBaseDir"/antigravity-cli/settings.json
+  echo '{'                                   | tee    "$cBaseDir"/antigravity-cli/settings.json
+  echo '  "colorScheme": "dark",'            | tee -a "$cBaseDir"/antigravity-cli/settings.json
+  echo '  "model": "Gemini 4 Carbon (High)"' | tee -a "$cBaseDir"/antigravity-cli/settings.json
+  echo '}'                                   | tee -a "$cBaseDir"/antigravity-cli/settings.json
+# Volver a crear el archivo onboarding.json
+  mkdir "$cBaseDir"/antigravity-cli/cache/
+  echo '{'                                       | tee    "$cBaseDir"/antigravity-cli/cache/settings.json
+  echo '  "consumerOnboardingComplete": true,'   | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
+  echo '  "enterpriseOnboardingComplete": true,' | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
+  echo '  "onboardingComplete": true'            | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
+  echo '}'                                       | tee -a "$cBaseDir"/antigravity-cli/cache/settings.json
+
 # Volver a crear el archivo config.json
   mkdir "$cBaseDir"/config/
   echo '{'                     | tee    "$cBaseDir"/config/config.json
