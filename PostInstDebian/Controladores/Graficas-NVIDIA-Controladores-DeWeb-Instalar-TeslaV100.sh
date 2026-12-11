@@ -127,6 +127,7 @@ elif [ $cVerSO == "12" ]; then
   echo -e "${cColorAzulClaro}  Iniciando el script de instalación de los controladores NVIDIA para Debian 12 (Bookworm)...${cFinColor}"
   echo ""
 
+  
   # Instalar paquetes para compilar
     echo ""
     echo "    Instalando paquetes para compilar..."
@@ -137,6 +138,7 @@ elif [ $cVerSO == "12" ]; then
     sudo apt-get -y install dkms
     sudo apt-get -y install pkg-config
     sudo apt-get -y install libglvnd-dev
+    sudo apt-get -y install initramfs-tools
 
   # Blacklistear nouveau
     echo ""
@@ -151,6 +153,7 @@ elif [ $cVerSO == "12" ]; then
     echo ""
     echo "    Descargando el instalador..."
     echo ""
+    rm -f /tmp/nVidiaWebDriverInstall.run
     curl -L https://es.download.nvidia.com/XFree86/Linux-x86_64/"$vNroUltVersEstable"/NVIDIA-Linux-x86_64-"$vNroUltVersEstable".run -o /tmp/nVidiaWebDriverInstall.run
     chmod +x /tmp/nVidiaWebDriverInstall.run
 
@@ -166,13 +169,18 @@ elif [ $cVerSO == "12" ]; then
     echo ""
     echo "    Ejecutando el instalador..."
     echo ""
-    sudo sh /tmp/nVidiaWebDriverInstall.run
 
-  # Comprobar la grñafica
+    echo ""
+    echo "  Instalando el driver propietario..."
+    echo ""
+    sudo rmmod nouveau
+    sudo sh /tmp/nVidiaWebDriverInstall.run --ui=none --no-questions --accept-license --disable-nouveau --rebuild-initramfs --dkms --no-install-compat32-libs --kernel-module-type=proprietary
+
+  # Comprobar la gráfica
     nvidia-smi
 
   # Instalar CUDA Toolkit
-    #curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInst/Controladores/Graficas-NVIDIA-Controladores-CUDAToolkit-DeWeb-Instalar.sh | sudo bash
+    curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/Graficas-NVIDIA-Controladores-DeWeb-CUDAToolkit-Instalar.sh | sudo bash
 
 elif [ $cVerSO == "11" ]; then
 
