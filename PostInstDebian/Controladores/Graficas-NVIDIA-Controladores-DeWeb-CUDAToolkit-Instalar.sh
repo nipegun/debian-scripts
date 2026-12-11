@@ -71,7 +71,7 @@ if [ $cVerSO == "13" ]; then
       fi
     menu=(dialog --checklist "Marca la versión de CUDA Toolkit que quieres instalar:" 22 96 16)
       opciones=(
-        1 "13.3.1" on
+        1 "13.3.1" off
         2 "12.9.2" off
       )
       choices=$("${menu[@]}" "${opciones[@]}" 2>&1 >/dev/tty)
@@ -114,7 +114,7 @@ if [ $cVerSO == "13" ]; then
                 echo ""
                 echo "    Descargando versión $cVers..."
                 echo ""
-                curl -L https://developer.download.nvidia.com/compute/cuda/12.9.2/local_installers/cuda-repo-debian12-12-9-local_12.9.2-575.57.08-1_amd64.deb -o /tmp/CudaRepo.deb
+                curl -L https://developer.download.nvidia.com/compute/cuda/"$cVers"/local_installers/cuda-repo-debian12-12-9-local_12.9.2-575.57.08-1_amd64.deb -o /tmp/CudaRepo.deb
                 sudo apt -y install /tmp/CudaRepo.deb
                 sudo cp -v /var/cuda-repo-debian12-12-9-local/cuda-*-keyring.gpg /usr/share/keyrings/
                 sudo apt-get update
