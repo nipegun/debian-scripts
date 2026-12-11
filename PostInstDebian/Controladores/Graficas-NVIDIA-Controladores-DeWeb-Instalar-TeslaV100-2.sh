@@ -119,7 +119,7 @@ if [ $cVerSO == "13" ]; then
     nvidia-smi
 
   # Instalar CUDA Toolkit
-    #curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInst/Controladores/Graficas-NVIDIA-Controladores-CUDAToolkit-DeWeb-Instalar.sh | sudo bash
+    curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/Graficas-NVIDIA-Controladores-DeWeb-CUDAToolkit-Instalar.sh | sudo bash
 
 elif [ $cVerSO == "12" ]; then
 
