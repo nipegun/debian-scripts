@@ -112,6 +112,7 @@ if [ $cVerSO == "13" ]; then
     echo ""
     echo "  Instalando el driver propietario..."
     echo ""
+    sudo rmmod nouveau
     sudo sh /tmp/nVidiaWebDriverInstall.run --ui=none --no-questions --accept-license --disable-nouveau --rebuild-initramfs --dkms --no-install-compat32-libs --kernel-module-type=proprietary
 
   # Comprobar la gráfica
