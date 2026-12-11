@@ -31,7 +31,7 @@
     fi
   #vNroUltVersEstable=$(curl -fsSL 'https://www.nvidia.com/es-es/drivers/unix/' | grep -m2 'Linux x86_64/AMD64/EM64T' | grep roducc | grep -oP '<span class="PB">.*?<a[^>]*>\K[0-9]+(\.[0-9]+)+')
   vNroUltVersEstable=$(curl -fsSL https://download.nvidia.com/XFree86/Linux-x86_64/latest.txt | cut -d' ' -f1)
-  vNroUltVersEstable='595.112.07'
+  vNroUltVersEstable='595.112.13'
 
 # Definir constantes de color
   cColorAzul="\033[0;34m"
@@ -93,6 +93,7 @@ if [ $cVerSO == "13" ]; then
     echo ""
     echo "    Descargando el instalador..."
     echo ""
+    rm -f /tmp/nVidiaWebDriverInstall.run
     curl -L https://es.download.nvidia.com/XFree86/Linux-x86_64/"$vNroUltVersEstable"/NVIDIA-Linux-x86_64-"$vNroUltVersEstable".run -o /tmp/nVidiaWebDriverInstall.run
     chmod +x /tmp/nVidiaWebDriverInstall.run
 
