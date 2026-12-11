@@ -141,60 +141,9 @@ elif [ $cVerSO == "12" ]; then
   echo -e "${cColorAzulClaro}  Iniciando el script de instalación de los controladores NVIDIA para Debian 12 (Bookworm)...${cFinColor}"
   echo ""
 
-  
-  # Instalar paquetes para compilar
-    echo ""
-    echo "    Instalando paquetes para compilar..."
-    echo ""
-    sudo apt-get -y update
-    sudo apt-get -y install build-essential
-    sudo apt-get -y install linux-headers-$(dpkg --print-architecture)
-    sudo apt-get -y install dkms
-    sudo apt-get -y install pkg-config
-    sudo apt-get -y install libglvnd-dev
-    sudo apt-get -y install initramfs-tools
-
-  # Blacklistear nouveau
-    echo ""
-    echo "    Blacklistear nouveau..."
-    echo ""
-    echo "blacklist nouveau"         | sudo tee    /etc/modprobe.d/blacklist-nouveau.conf
-    echo "options nouveau modeset=0" | sudo tee -a /etc/modprobe.d/blacklist-nouveau.conf
-    sudo update-initramfs -u -k all
-    #sudo reboot
-
-  # Descargar el instalador
-    echo ""
-    echo "    Descargando el instalador..."
-    echo ""
-    rm -f /tmp/nVidiaWebDriverInstall.run
-    curl -L https://es.download.nvidia.com/XFree86/Linux-x86_64/"$vNroUltVersEstable"/NVIDIA-Linux-x86_64-"$vNroUltVersEstable".run -o /tmp/nVidiaWebDriverInstall.run
-    chmod +x /tmp/nVidiaWebDriverInstall.run
-
-  # Parar entorno gráfico
-    echo ""
-    echo "    Parando entorno gráfico..."
-    echo ""
-    sudo systemctl stop gdm
-    sudo systemctl stop sddm
-    sudo systemctl stop lightdm
-
-  # Ejecutar el instalador
-    echo ""
-    echo "    Ejecutando el instalador..."
-    echo ""
-
-    echo ""
-    echo "  Instalando el driver propietario..."
-    echo ""
-    sudo rmmod nouveau
-    sudo sh /tmp/nVidiaWebDriverInstall.run --ui=none --no-questions --accept-license --disable-nouveau --rebuild-initramfs --dkms --no-install-compat32-libs --kernel-module-type=proprietary
-
-  # Comprobar la gráfica
-    nvidia-smi
-
-  # Instalar CUDA Toolkit
-    curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/Graficas-NVIDIA-Controladores-DeWeb-CUDAToolkit-Instalar.sh | sudo bash
+  echo ""
+  echo -e "${cColorRojo}    Comandos para Debian 12 todavía no preparados. Prueba ejecutarlo en otra versión de Debian.${cFinColor}"
+  echo ""
 
 elif [ $cVerSO == "11" ]; then
 
