@@ -119,7 +119,21 @@ if [ $cVerSO == "13" ]; then
     nvidia-smi
 
   # Instalar CUDA Toolkit
-    curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/Graficas-NVIDIA-Controladores-DeWeb-CUDAToolkit-Instalar.sh | sudo bash
+    cVers='12.9.2'
+    sudo apt-get -y update
+    sudo apt-get -y install curl
+    sudo apt-get -y gnupg
+    sudo apt-get -y build-essential
+    curl -L "https://developer.download.nvidia.com/compute/cuda/${cVers}/local_installers/cuda-repo-debian12-12-9-local_12.9.2-575.57.08-1_amd64.deb" -o /tmp/CudaRepo.deb
+    sudo apt -y install /tmp/CudaRepo.deb
+    sudo cp -v /var/cuda-repo-debian12-12-9-local/cuda-*-keyring.gpg /usr/share/keyrings/
+    sudo apt-get -y update
+    sudo apt-get -y install cuda-toolkit-12-9
+    # Agregar al path
+      sudo echo 'export PATH=/usr/local/cuda-12.9/bin${PATH:+:${PATH}}'                                     > /etc/profile.d/cuda-12-9.sh
+      sudo echo 'export LD_LIBRARY_PATH=/usr/local/cuda-12.9/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}' >> /etc/profile.d/cuda-12-9.sh
+    source /etc/profile.d/cuda-12-9.sh
+    nvcc --version
 
 elif [ $cVerSO == "12" ]; then
 
