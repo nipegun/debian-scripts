@@ -184,6 +184,14 @@ if [ $cVerSO == "13" ]; then
         -DGGML_CUDA=ON
     # Compilar
       cmake --build . --config Release -j"$(nproc)"
+    # Crear carpeta
+      mkdir -p $HOME/IA/Apps/llama.cpp/ 2> /dev/null
+      rm -rf $HOME/IA/Apps/llama.cpp/* 2> /dev/null
+      cp -f $HOME/Git/llama.cpp/build/bin/* $HOME/IA/Apps/llama.cpp/
+    # Descargar modelos
+      mkdir -p $HOME/IA/Modelos/GGUF/Dense/
+      cd $HOME/IA/Modelos/GGUF/Dense/
+      curl -L https://huggingface.co/mradermacher/Huihui-Qwen3.5-2B-abliterated-GGUF/resolve/main/Huihui-Qwen3.5-2B-abliterated.Q8_0.gguf -O
 
 elif [ $cVerSO == "12" ]; then
 
