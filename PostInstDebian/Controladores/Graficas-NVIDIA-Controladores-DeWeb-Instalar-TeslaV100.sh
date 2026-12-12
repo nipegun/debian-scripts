@@ -135,6 +135,56 @@ if [ $cVerSO == "13" ]; then
     source /etc/profile.d/cuda-12-9.sh
     nvcc --version
 
+  # Compilar la última versión de llama.cpp
+    # .
+      sudo apt-get -y update
+      sudo apt-get -y install cmake
+      sudo apt-get -y install build-essential
+      sudo apt-get -y install libssl-dev
+      sudo apt-get -y install libcurl4-openssl-dev
+      sudo apt-get -y install ccache
+      sudo apt-get -y install libncurses-dev
+      sudo apt-get -y install git
+    # Crear carpeta de Git
+      mkdir -p "$HOME/Git/" 2> /dev/null
+    # Clonar Git
+      cd "$HOME/Git/"
+    # Borrar versión ya instalada
+      rm -rf "$HOME/Git/llama.cpp/"
+      git clone --depth 1 https://github.com/ggerganov/llama.cpp.git
+    # Agregar CUDA compiler al path
+      export PATH="/usr/local/cuda/bin:$PATH"
+      export LD_LIBRARY_PATH="/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    # Modificar math_functions.h (respaldo único en .bak y ajuste de sinpi/sinpif/cospi/cospif)
+      MATH_H="/usr/local/cuda/targets/x86_64-linux/include/crt/math_functions.h"
+      if [ ! -f "${MATH_H}.bak" ]; then
+        cp "$MATH_H" "${MATH_H}.bak"
+      fi
+      cp "${MATH_H}.bak" "$MATH_H"
+      sed -i -E \
+        -e 's/^(extern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double[[:space:]]+sinpi\(double x\));/\1 noexcept(true);/' \
+        -e 's/^(extern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float[[:space:]]+sinpif\(float x\));/\1 noexcept(true);/' \
+        -e 's/^(extern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ double[[:space:]]+cospi\(double x\));/\1 noexcept(true);/' \
+        -e 's/^(extern __DEVICE_FUNCTIONS_DECL__ __device_builtin__ float[[:space:]]+cospif\(float x\));/\1 noexcept(true);/' \
+        "$MATH_H"
+    # Limpiar build
+      rm -rf "$HOME/Git/llama.cpp/build/" 2> /dev/null
+    # Preparar
+      mkdir -p "$HOME/Git/llama.cpp/build/"
+      cd "$HOME/Git/llama.cpp/build/"
+      cmake .. \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON \
+        -DCMAKE_C_COMPILER=/usr/bin/gcc \
+        -DCMAKE_CXX_COMPILER=/usr/bin/g++ \
+        -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++ \
+        -DCMAKE_CUDA_FLAGS="-allow-unsupported-compiler" \
+        -DGGML_RPC=ON \
+        -DGGML_NATIVE=ON \
+        -DGGML_CUDA=ON
+    # Compilar
+      cmake --build . --config Release -j"$(nproc)"
+
 elif [ $cVerSO == "12" ]; then
 
   echo ""
