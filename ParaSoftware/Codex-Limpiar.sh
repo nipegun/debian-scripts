@@ -132,12 +132,17 @@
   echo "  Re-creando el archivo config.toml..."
   echo ""
   mkdir -p "$cBaseDir" 2> /dev/null
-  echo 'model = "gpt-6-astra"'                    | tee    "$cBaseDir"/config.toml
-  echo 'model_reasoning_effort = "xhigh"'         | tee -a "$cBaseDir"/config.toml
-  echo 'plan_mode_reasoning_effort = "max"'       | tee -a "$cBaseDir"/config.toml
-  echo 'model_context_window = 1000000'           | tee -a "$cBaseDir"/config.toml
-  echo 'model_auto_compact_token_limit = 900000'  | tee -a "$cBaseDir"/config.toml
-  echo 'service_tier = "default"'                 | tee -a "$cBaseDir"/config.toml
+  echo 'model = "gpt-6.3-astra"'                 | tee    "$cBaseDir"/config.toml
+  echo 'model_reasoning_effort = "max"'          | tee -a "$cBaseDir"/config.toml
+  echo 'plan_mode_reasoning_effort = "max"'      | tee -a "$cBaseDir"/config.toml
+  echo 'model_context_window = 1000000'          | tee -a "$cBaseDir"/config.toml
+  echo 'model_auto_compact_token_limit = 900000' | tee -a "$cBaseDir"/config.toml
+  echo 'service_tier = "default"'                | tee -a "$cBaseDir"/config.toml
+  echo ''                                        | tee -a "$cBaseDir"/config.toml
+  echo '[tui]'                                   | tee -a "$cBaseDir"/config.toml
+  echo 'screen_reader_detection_done = true'     | tee -a "$cBaseDir"/config.toml
+  echo 'status_line = ["permissions", "current-dir", "daybreak", "model", "reasoning", "weekly-limit", "context-remaining", "context-window-size", "total-input-tokens", "total-output-tokens", "task-progress"]' | tee -a "$cBaseDir"/config.toml
+  echo 'status_line_use_colors = true'           | tee -a "$cBaseDir"/config.toml
 
 # Terminar todos los procesos de codex
   echo ""
