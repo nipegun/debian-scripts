@@ -68,6 +68,7 @@
     "remote-settings.json"
     "remote-settings.json.synced-at"
     "stats-cache.json"
+    "statusline-command.sh"
     ".last-cleanup"
     ".last-update-result.json"
   )
