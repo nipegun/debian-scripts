@@ -9,7 +9,7 @@
 # Script de NiPeGun para instalar y configurar DDClient en Debian
 #
 # Ejecución remota:
-#  curl -sL https://raw.githubusercontent.com/nipegun/d-scripts/master/SoftInst/ParaCLI/DDClient-InstalarYConfigurar.sh | bash
+#  curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/InstDeSoftware/ParaCLI/DDClient-InstalarYConfigurar.sh | bash
 # ----------
 
 cColorRojo='\033[1;31m'
