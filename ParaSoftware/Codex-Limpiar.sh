@@ -117,6 +117,8 @@
       "thread_history_1.sqlite-wal"
       "transcription-history.jsonl"
       "turn_metadata_1.sqlite"
+      "turn_metadata_1.sqlite-shm"
+      "turn_metadata_1.sqlite-wal"
       "version.json"
     )
 
