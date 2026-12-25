@@ -66,6 +66,20 @@
       sudo apt-get -y install libgdk-pixbuf-2.0-0
       sudo apt-get -y install wget
       sudo apt-get -y install tar
+      sudo apt-get -y install ca-certificates
+      sudo apt-get -y install libgdk-pixbuf-2.0-0
+      sudo apt-get -y install libnss3
+      sudo apt-get -y install libatk1.0-0t64
+      sudo apt-get -y install libatk-bridge2.0-0t64
+      sudo apt-get -y install libcups2t64
+      sudo apt-get -y install libdrm2
+      sudo apt-get -y install libxkbcommon0
+      sudo apt-get -y install libxcomposite1
+      sudo apt-get -y install libxdamage1
+      sudo apt-get -y install libxfixes3
+      sudo apt-get -y install libxrandr2
+      sudo apt-get -y install libgbm1
+      sudo apt-get -y install libasound2t64
 
     # Descargar y extraer el lanzador oficial para Linux
       cd ~/Descargas
@@ -76,7 +90,17 @@
     # Crear un enlace en el PATH y lanzar el juego desde una sesión gráfica
       mkdir -p ~/.local/bin
       ln -sf ~/.local/share/minecraft-launcher/minecraft-launcher ~/.local/bin/minecraft-launcher
-      ~/.local/share/minecraft-launcher/minecraft-launcher
+
+    # Crear el acceso directo en el menú de aplicaciones
+      mkdir -p ~/.local/share/applications
+      echo '[Desktop Entry]'                                               | tee    ~/.local/share/applications/minecraft-launcher.desktop
+      echo 'Name=Minecraft Launcher'                                       | tee -a ~/.local/share/applications/minecraft-launcher.desktop
+      echo 'Comment=Official Minecraft Java Edition Launcher'              | tee -a ~/.local/share/applications/minecraft-launcher.desktop
+      echo "Exec=$HOME/.local/share/minecraft-launcher/minecraft-launcher" | tee -a ~/.local/share/applications/minecraft-launcher.desktop
+      echo 'Terminal=false'                                                | tee -a ~/.local/share/applications/minecraft-launcher.desktop
+      echo 'Type=Application'                                              | tee -a ~/.local/share/applications/minecraft-launcher.desktop
+      echo 'Categories=Game;'                                              | tee -a ~/.local/share/applications/minecraft-launcher.desktop
+      chmod +x ~/.local/share/applications/minecraft-launcher.desktop
 
   elif [ $cVerSO == "12" ]; then
 
