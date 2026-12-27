@@ -285,6 +285,11 @@ if [ $cVerSO == "13" ]; then
     echo "    Compilando llama.cpp para las Tesla K80..."
     echo ""
 
+    # Instalar NCCL
+      sudo apt-get -y update
+      sudo apt-get -y install libnccl2
+      sudo apt-get -y install libnccl-dev
+
     # Crear carpeta de Git
       mkdir -p "$HOME/Git/"
       cd "$HOME/Git/"
