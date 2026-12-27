@@ -173,14 +173,15 @@ if [ $cVerSO == "13" ]; then
       mkdir -p "$HOME/Git/llama.cpp/build/"
       cd "$HOME/Git/llama.cpp/build/"
       cmake .. \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON \
-        -DCMAKE_C_COMPILER=/usr/bin/gcc \
-        -DCMAKE_CXX_COMPILER=/usr/bin/g++ \
-        -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++ \
+        -DCMAKE_BUILD_TYPE=Release                       \
+        -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON                \
+        -DCMAKE_C_COMPILER=/usr/bin/gcc                  \
+        -DCMAKE_CXX_COMPILER=/usr/bin/g++                \
+        -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++          \
         -DCMAKE_CUDA_FLAGS="-allow-unsupported-compiler" \
-        -DGGML_RPC=ON \
-        -DGGML_NATIVE=ON \
+        -DGGML_RPC=ON                                    \
+        -DGGML_NATIVE=ON                                 \
+        -DGGML_CUDA_NCCL=ON                              \
         -DGGML_CUDA=ON
     # Compilar
       cmake --build . --config Release -j"$(nproc)"
