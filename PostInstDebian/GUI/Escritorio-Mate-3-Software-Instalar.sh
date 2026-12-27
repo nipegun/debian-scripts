@@ -97,6 +97,7 @@
       sudo apt-get -y install hardinfo
         sudo usermod -aG hardinfo2 $USER
       sudo apt-get -y install bleachbit
+      sudo apt.get -y install gpaste-2
 
     # Apps de seguridad
       echo ""
