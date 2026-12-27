@@ -104,6 +104,7 @@
       sudo apt-get -y install hardinfo
         sudo usermod -aG hardinfo2 $USER
       sudo apt-get -y install bleachbit
+      sudo apt-get -y install gpaste-2    # Para ir guardando el historial del portapapeles
 
     # Apps de seguridad
       echo ""
@@ -264,7 +265,7 @@
       #sudo apt-get -y install rocm-smi   # Para lo mismo que radeontop, pero con drivers rocm instalados
 
     # Específicos para gnome
-      #
+      sudo apt-get -y install gnome-shell-extension-gpaste
 
   elif [ $cVerSO == "12" ]; then
 
