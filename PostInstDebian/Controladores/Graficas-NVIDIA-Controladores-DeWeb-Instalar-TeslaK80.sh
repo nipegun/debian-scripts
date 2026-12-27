@@ -313,20 +313,20 @@ if [ $cVerSO == "13" ]; then
       mkdir -p "$HOME/Git/llamacpp-kepler/build/"
       cd "$HOME/Git/llamacpp-kepler/build/"
       cmake .. \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON \
-        -DCMAKE_C_COMPILER=/usr/bin/gcc \
-        -DCMAKE_CXX_COMPILER=/usr/bin/g++ \
+        -DCMAKE_BUILD_TYPE=Release                     \
+        -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON              \
+        -DCMAKE_C_COMPILER=/usr/bin/gcc                \
+        -DCMAKE_CXX_COMPILER=/usr/bin/g++              \
         -DCMAKE_CUDA_COMPILER="$vCarpetaCUDA/bin/nvcc" \
-        -DCUDAToolkit_ROOT="$vCarpetaCUDA" \
-        -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-11 \
-        -DCMAKE_CUDA_ARCHITECTURES=37-real \
-        -DGGML_RPC=ON \
-        -DGGML_NATIVE=OFF \
-        -DGGML_CUDA=ON \
-        -DGGML_CUDA_GRAPHS=OFF \
-        -DGGML_CUDA_NCCL=OFF \
-        -DGGML_CUDA_NO_VMM=ON \
+        -DCUDAToolkit_ROOT="$vCarpetaCUDA"             \
+        -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-11     \
+        -DCMAKE_CUDA_ARCHITECTURES=37-real             \
+        -DGGML_RPC=ON                                  \
+        -DGGML_NATIVE=OFF                              \
+        -DGGML_CUDA=ON                                 \
+        -DGGML_CUDA_GRAPHS=OFF                         \
+        -DGGML_CUDA_NCCL=ON                            \
+        -DGGML_CUDA_NO_VMM=ON                          \
         -DLLAMA_BUILD_TESTS=OFF
 
     # Compilar
