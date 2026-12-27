@@ -124,14 +124,14 @@ if [ $cVerSO == "13" ]; then
     sudo apt-get -y install curl
     sudo apt-get -y gnupg
     sudo apt-get -y build-essential
-    curl -L "https://developer.download.nvidia.com/compute/cuda/${cVers}/local_installers/cuda-repo-debian12-12-9-local_12.9.2-575.57.08-1_amd64.deb" -o /tmp/CudaRepo.deb
+    curl -L "https://developer.download.nvidia.com/compute/cuda/${cVers}/local_installers/cuda-repo-debian12-11-4-local_12.9.2-575.57.08-1_amd64.deb" -o /tmp/CudaRepo.deb
     sudo apt -y install /tmp/CudaRepo.deb
     sudo cp -v /var/cuda-repo-debian12-11-4-local/cuda-*-keyring.gpg /usr/share/keyrings/
     sudo apt-get -y update
     sudo apt-get -y install cuda-toolkit-11-4
     # Agregar al path
-      sudo echo 'export PATH=/usr/local/cuda-12.9/bin${PATH:+:${PATH}}'                                     > /etc/profile.d/cuda-11-4.sh
-      sudo echo 'export LD_LIBRARY_PATH=/usr/local/cuda-12.9/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}' >> /etc/profile.d/cuda-11-4.sh
+      sudo echo 'export PATH=/usr/local/cuda-11.4/bin${PATH:+:${PATH}}'                                     > /etc/profile.d/cuda-11-4.sh
+      sudo echo 'export LD_LIBRARY_PATH=/usr/local/cuda-11.4/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}' >> /etc/profile.d/cuda-11-4.sh
     source /etc/profile.d/cuda-11-4.sh
     nvcc --version
 
