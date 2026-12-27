@@ -145,6 +145,10 @@ if [ $cVerSO == "13" ]; then
       sudo apt-get -y install ccache
       sudo apt-get -y install libncurses-dev
       sudo apt-get -y install git
+    # Instalar NCCL
+      sudo apt-get -y update
+      sudo apt-get -y install libnccl2
+      sudo apt-get -y install libnccl-dev
     # Crear carpeta de Git
       mkdir -p "$HOME/Git/" 2> /dev/null
     # Clonar Git
