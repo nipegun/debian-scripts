@@ -84,7 +84,7 @@
       sudo apt-get -y update
       sudo apt-get -y install curl gpg ca-certificates
       sudo mkdir -p /etc/apt/keyrings
-      curl -fsSL https://repo.amd.com/rocm/packages/gpg/rocm.gpg gpg --dearmor sudo tee /etc/apt/keyrings/amdrocm.gpg > /dev/null
+      curl -fsSL https://repo.amd.com/rocm/packages/gpg/rocm.gpg | gpg --dearmor | sudo tee /etc/apt/keyrings/amdrocm.gpg > /dev/null
       echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/amdrocm.gpg] https://repo.amd.com/rocm/packages/debian13 stable main' | sudo tee /etc/apt/sources.list.d/amdrocm.list
       sudo apt-get -y update
 
