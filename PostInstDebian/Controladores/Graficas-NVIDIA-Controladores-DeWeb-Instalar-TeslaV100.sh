@@ -186,7 +186,9 @@ if [ $cVerSO == "13" ]; then
         -DGGML_RPC=ON                                    \
         -DGGML_NATIVE=ON                                 \
         -DGGML_CUDA_NCCL=ON                              \
-        -DGGML_CUDA=ON
+        -DCMAKE_CUDA_ARCHITECTURES=70                    \
+        -DGGML_CUDA=ON                                   \
+        -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
     # Compilar
       cmake --build . --config Release -j"$(nproc)"
     # Crear carpeta
