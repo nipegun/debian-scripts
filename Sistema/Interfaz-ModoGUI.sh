@@ -9,7 +9,7 @@
 # Script de NiPeGun para hacer que Debian arranque en modo gráfico
 #
 # Ejecución remota:
-#  curl -sL https://raw.githubusercontent.com/nipegun/d-scripts/master/Interfaz-ModoGUI.sh | bash
+#  curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/Sistema/Interfaz-ModoGUI.sh | bash
 # ----------
 
 # Definir constantes de color
