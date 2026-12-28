@@ -80,9 +80,24 @@
     echo -e "${cColorAzulClaro}  Iniciando el script de instalación de ROCm para Debian 13 (x)...${cFinColor}"
     echo ""
 
-    echo ""
-    echo -e "${cColorRojo}    Comandos para Debian 13 todavía no preparados. Prueba ejecutarlo en otra versión de Debian.${cFinColor}"
-    echo ""
+    # Añadir el repositorio de AMD
+      sudo apt-get -y update
+      sudo apt-get -y install curl gpg ca-certificates
+      sudo mkdir -p /etc/apt/keyrings
+      curl -fsSL https://repo.amd.com/rocm/packages/gpg/rocm.gpg gpg --dearmor sudo tee /etc/apt/keyrings/amdrocm.gpg > /dev/null
+      echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/amdrocm.gpg] https://repo.amd.com/rocm/packages/debian13 stable main' | sudo tee /etc/apt/sources.list.d/amdrocm.list
+      sudo apt-get -y update
+
+    # Instalar ROCm completo
+      sudo apt-get -y install amdrocm-core-sdk7.13-gfx1152 # Este paquete incluye las bibliotecas, compiladores, herramientas de desarrollo y OpenCL.
+
+    # Registrar las bibliotecas para todo el sistema
+      echo '/opt/rocm/lib' | sudo tee /etc/ld.so.conf.d/10-amdrocm.conf
+      sudo ldconfig
+
+    # Comprobar la instalación
+      /opt/rocm/bin/rocminfo
+      /opt/rocm/bin/hipcc --version
 
   elif [ $cVerSO == "12" ]; then
 
