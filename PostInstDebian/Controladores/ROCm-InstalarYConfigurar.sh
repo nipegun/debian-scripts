@@ -15,7 +15,7 @@
 #   curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/ROCm-InstalarYConfigurar.sh | sed 's-sudo--g' | bash
 #
 # Ejecución remota sin caché:
-#   curl -sL -H 'Cache-Control: no-cache, no-store' https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/Controladores/ROCm-InstalarYConfigurar.sh | bash
+#   curl -sL -H 'Cache-Control: no-cache, no-store' https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/ROCm-InstalarYConfigurar.sh | bash
 #
 # Ejecución remota con parámetros:
 #   curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/PostInstDebian/Controladores/ROCm-InstalarYConfigurar.sh | bash -s Parámetro1 Parámetro2
@@ -77,7 +77,7 @@
   if [ $cVerSO == "13" ]; then
 
     echo ""
-    echo -e "${cColorAzulClaro}  Iniciando el script de instalación de ROCm para Debian 13 (x)...${cFinColor}"
+    echo -e "${cColorAzulClaro}  Iniciando el script de instalación de ROCm para Debian 13 (Trixie)...${cFinColor}"
     echo ""
 
     # Añadir el repositorio de AMD
