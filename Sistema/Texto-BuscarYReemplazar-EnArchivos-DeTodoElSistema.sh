@@ -9,7 +9,7 @@
 # Script de NiPeGun para encontrar una cadena específica dentro de archivos de todo el sistema y reemplazarla por otra cadena dada
 #
 # Ejecución remota:
-#   curl -sL https://raw.githubusercontent.com/nipegun/d-scripts/refs/heads/master/Sistema/Texto-BuscarYReemplazar-EnArchivos-DeTodoElSistema.sh | bash -s CadenaVieja CadenaNueva
+#   curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/Sistema/Texto-BuscarYReemplazar-EnArchivos-DeTodoElSistema.sh | bash -s CadenaVieja CadenaNueva
 # ----------
 
 cCantArgumEsperados=2
