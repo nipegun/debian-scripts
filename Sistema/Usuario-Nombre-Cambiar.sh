@@ -9,10 +9,10 @@
 # Script de NiPeGun para cambiar el nombre de un usuario y mover todas las carpetas y archivos
 #
 # Ejecución remota con sudo:
-#   curl -sL https://raw.githubusercontent.com/nipegun/d-scripts/master/Usuario-Nombre-Cambiar.sh | bash -s NombreUsuarioViejo NombreUsuarioNuevo
+#   curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/Sistema/Usuario-Nombre-Cambiar.sh | bash -s NombreUsuarioViejo NombreUsuarioNuevo
 #
 # Bajar y editar directamente el archivo en nano
-#   curl -sL https://raw.githubusercontent.com/nipegun/d-scripts/master/Usuario-Nombre-Cambiar.sh | nano -
+#   curl -sL https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/Sistema/Usuario-Nombre-Cambiar.sh | nano -
 # ----------
 
 # Definir constantes de color
