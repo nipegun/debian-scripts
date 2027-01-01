@@ -48,11 +48,11 @@
   if [ $cVerSO == "13" ]; then
 
     echo ""
-    echo -e "${cColorAzulClaro}  Iniciando el script de instalación del escritorio Mate en Debian 13 (x)...${cFinColor}"
+    echo -e "${cColorAzulClaro}  Iniciando el script de instalación del escritorio Mate en Debian 13 (Trixie)...${cFinColor}"
     echo ""
     sudo apt-get -y update
     sudo apt-get -y install tasksel
-    sudo tasksel install mate-desktop
+    sudo apt-get -y install task-mate-desktop
     sudo apt-get -y install caja-open-terminal
     sudo apt-get -y install caja-admin
     sudo apt-get -y install firefox-esr-l10n-es-es
@@ -61,8 +61,7 @@
     # Permitir caja como root
       sudo rm -f /root/.config/autostart/caja.desktop
       sudo mkdir -p /root/.local/share/applications/
-      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee       
-      /root/.local/share/applications/caja.desktop > /dev/null
+      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee /root/.local/share/applications/caja.desktop > /dev/null
 
   elif [ $cVerSO == "12" ]; then
 
@@ -70,12 +69,9 @@
     echo -e "${cColorAzulClaro}  Iniciando el script de instalación del escritorio Mate en Debian 12 (Bookworm)...${cFinColor}"
     echo ""
 
-    echo ""
-    echo -e "${cColorAzulClaro}  Iniciando el script de instalación del escritorio Mate en Debian 13 (x)...${cFinColor}"
-    echo ""
     sudo apt-get -y update
     sudo apt-get -y install tasksel
-    sudo tasksel install mate-desktop
+    sudo apt-get -y install task-mate-desktop
     sudo apt-get -y install caja-open-terminal
     sudo apt-get -y install caja-admin
     sudo apt-get -y install firefox-esr-l10n-es-es
@@ -84,8 +80,7 @@
     # Permitir caja como root
       sudo rm -f /root/.config/autostart/caja.desktop
       sudo mkdir -p /root/.local/share/applications/
-      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee       
-      /root/.local/share/applications/caja.desktop > /dev/null
+      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee /root/.local/share/applications/caja.desktop > /dev/null
 
   elif [ $cVerSO == "11" ]; then
 
