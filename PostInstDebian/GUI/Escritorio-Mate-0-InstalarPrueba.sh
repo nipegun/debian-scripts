@@ -52,7 +52,7 @@
     echo ""
     sudo apt-get -y update
     sudo apt-get -y install tasksel
-    sudo tasksel -y install mate-desktop
+    sudo tasksel install mate-desktop
     sudo apt-get -y install caja-open-terminal
     sudo apt-get -y install caja-admin
     sudo apt-get -y install firefox-esr-l10n-es-es
@@ -75,25 +75,17 @@
     echo ""
     sudo apt-get -y update
     sudo apt-get -y install tasksel
-    sudo tasksel -y install mate-desktop
+    sudo tasksel install mate-desktop
     sudo apt-get -y install caja-open-terminal
     sudo apt-get -y install caja-admin
     sudo apt-get -y install firefox-esr-l10n-es-es
     sudo apt-get -y install libreoffice-l10n-es
 
     # Permitir caja como root
-      sudo mkdir -p /root/.config/autostart/ 2> /dev/null
-      echo "[Desktop Entry]"               | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "Type=Application"              | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "Exec=caja --force-desktop"     | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "Hidden=false"                  | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "X-MATE-Autostart-enabled=true" | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "Name[es_ES]=Caja"              | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "Name=Caja"                     | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "Comment[es_ES]="               | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "Comment="                      | sudo tee -a /root/.config/autostart/caja.desktop
-      echo "X-MATE-Autostart-Delay=0"      | sudo tee -a /root/.config/autostart/caja.desktop
-      gio set /root/.config/autostart/caja.desktop "metadata::trusted" yes
+      sudo rm -f /root/.config/autostart/caja.desktop
+      sudo mkdir -p /root/.local/share/applications/
+      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee       
+      /root/.local/share/applications/caja.desktop > /dev/null
 
   elif [ $cVerSO == "11" ]; then
 
