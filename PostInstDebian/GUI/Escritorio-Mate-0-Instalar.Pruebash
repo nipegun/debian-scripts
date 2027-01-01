@@ -60,19 +60,9 @@
 
     # Permitir caja como root
       sudo rm -f /root/.config/autostart/caja.desktop
-      sudo mkdir -p /root/.config/autostart/
-      echo "[Desktop Entry]"                    | sudo tee /root/.config/autostart/caja.desktop > /dev/null
-      echo "Type=Application"                   | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "Name=Caja"                          | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "Comment=Gestor de archivos de MATE" | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "Exec=caja -n --force-desktop"       | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "OnlyShowIn=MATE;"                   | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "Terminal=false"                     | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "StartupNotify=false"                | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "Hidden=false"                       | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "X-MATE-Autostart-enabled=true"      | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      echo "X-MATE-Autostart-Delay=2"           | sudo tee -a /root/.config/autostart/caja.desktop > /dev/null
-      sudo chmod 644 /root/.config/autostart/caja.desktop
+      sudo mkdir -p /root/.local/share/applications/
+      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee       
+      /root/.local/share/applications/caja.desktop > /dev/null
 
   elif [ $cVerSO == "12" ]; then
 
