@@ -62,7 +62,7 @@
       sudo rm -f /root/.config/autostart/caja.desktop 2> /dev/null
       sudo mkdir -p /root/.local/share/applications/  2> /dev/null
       sudo cp /usr/share/applications/caja.desktop /root/.local/share/applications/caja.desktop
-      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
+      sudo sed -i 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
 
   elif [ $cVerSO == "12" ]; then
 
@@ -82,7 +82,7 @@
       sudo rm -f /root/.config/autostart/caja.desktop 2> /dev/null
       sudo mkdir -p /root/.local/share/applications/  2> /dev/null
       sudo cp /usr/share/applications/caja.desktop /root/.local/share/applications/caja.desktop
-      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
+      sudo sed -i 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
 
   elif [ $cVerSO == "11" ]; then
 
