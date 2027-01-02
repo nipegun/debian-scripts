@@ -59,9 +59,10 @@
     sudo apt-get -y install libreoffice-l10n-es
 
     # Permitir caja como root
-      sudo rm -f /root/.config/autostart/caja.desktop
-      sudo mkdir -p /root/.local/share/applications/
-      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee /root/.local/share/applications/caja.desktop > /dev/null
+      sudo rm -f /root/.config/autostart/caja.desktop 2> /dev/null
+      sudo mkdir -p /root/.local/share/applications/  2> /dev/null
+      sudo cp /usr/share/applications/caja.desktop /root/.local/share/applications/caja.desktop
+      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
 
   elif [ $cVerSO == "12" ]; then
 
@@ -78,9 +79,10 @@
     sudo apt-get -y install libreoffice-l10n-es
 
     # Permitir caja como root
-      sudo rm -f /root/.config/autostart/caja.desktop
-      sudo mkdir -p /root/.local/share/applications/
-      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|' /usr/share/applications/caja.desktop | sudo tee /root/.local/share/applications/caja.desktop > /dev/null
+      sudo rm -f /root/.config/autostart/caja.desktop 2> /dev/null
+      sudo mkdir -p /root/.local/share/applications/  2> /dev/null
+      sudo cp /usr/share/applications/caja.desktop /root/.local/share/applications/caja.desktop
+      sudo sed 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
 
   elif [ $cVerSO == "11" ]; then
 
