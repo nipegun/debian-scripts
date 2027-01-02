@@ -10,7 +10,7 @@
 # 
 # Ejecución remota:
 #
-#   curl --silent https://raw.githubusercontent.com/nipegun/d-scripts/master/BorrarRastro.sh | bash
+#   curl --silent https://raw.githubusercontent.com/nipegun/debian-scripts/refs/heads/main/Sistema/Archivos-BorrarRastro.sh | bash
 # ----------
 
 cColorVerde="\033[1;32m"
