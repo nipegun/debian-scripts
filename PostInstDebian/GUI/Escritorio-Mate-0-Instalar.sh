@@ -63,6 +63,8 @@
       sudo mkdir -p /root/.local/share/applications/  2> /dev/null
       sudo cp /usr/share/applications/caja.desktop /root/.local/share/applications/caja.desktop
       sudo sed -i 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
+      sudo cp /usr/share/applications/mate-panel.desktop /root/.local/share/applications/mate-panel.desktop
+      sudo sed -i 's|^X-MATE-Autostart-Phase=Panel$|X-MATE-Autostart-Phase=Application|g' /root/.local/share/applications/mate-panel.desktop
 
   elif [ $cVerSO == "12" ]; then
 
@@ -83,6 +85,8 @@
       sudo mkdir -p /root/.local/share/applications/  2> /dev/null
       sudo cp /usr/share/applications/caja.desktop /root/.local/share/applications/caja.desktop
       sudo sed -i 's|^Exec=/usr/bin/caja$|Exec=/usr/bin/caja --force-desktop|g' /root/.local/share/applications/caja.desktop
+      sudo cp /usr/share/applications/mate-panel.desktop /root/.local/share/applications/mate-panel.desktop
+      sudo sed -i 's|^X-MATE-Autostart-Phase=Panel$|X-MATE-Autostart-Phase=Application|g' /root/.local/share/applications/mate-panel.desktop
 
   elif [ $cVerSO == "11" ]; then
 
